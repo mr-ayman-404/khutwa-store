@@ -1,0 +1,528 @@
+/*
+ * KHUTWA — Ultra-Modern Bento Footer (2026 Editorial Dark-Contrast Edition)
+ * Zero logo, zero tagline paragraph, zero payment badges.
+ * Features:
+ * - Sculptural bento grid tiles with per-tile cursor spotlight border glow
+ * - Interactive pill navigation grid (replaces traditional boring text lists)
+ * - Direct concierge tile with subtle live availability pulse
+ * - Full-width tactile social tiles with diagonal official brand-color flood
+ * - Staggered spring-scale scroll reveal via IntersectionObserver
+ */
+
+.khutwa-footer-shell {
+  width: 100%;
+  max-width: none;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: 0;
+}
+
+.khutwa-bento-footer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 36px 36px 0 0;
+  padding: clamp(28px, 4vw, 44px) clamp(16px, 4vw, 40px) clamp(20px, 2.5vw, 28px);
+  background: #121210;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-inline: none;
+  border-bottom: none;
+  color: #F5F5F4;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme='dark'] .khutwa-bento-footer {
+  background: #0E0E0D;
+  border-top-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle ambient mesh backdrop inside the outer frame */
+.khutwa-bento-aurora {
+  pointer-events: none;
+  position: absolute;
+  inset: -40%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.06), transparent 36%),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.045), transparent 38%);
+  animation: khutwa-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes khutwa-aurora-drift {
+  from {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+  }
+}
+
+.khutwa-bento-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container-max, 1280px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 14px;
+}
+
+/* Individual Bento Tile — with unique border-beam hover animation */
+.khutwa-bento-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(20px, 2.5vw, 26px);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  --tx: 50%;
+  --ty: 50%;
+  --t-glow: 0;
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    background-color 320ms ease,
+    box-shadow 360ms ease;
+}
+
+.khutwa-bento-footer.is-in-view .khutwa-bento-tile {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.khutwa-bento-footer.is-in-view .khutwa-bento-tile:nth-child(1) {
+  transition-delay: 40ms;
+}
+
+.khutwa-bento-footer.is-in-view .khutwa-bento-tile:nth-child(2) {
+  transition-delay: 140ms;
+}
+
+.khutwa-bento-footer.is-in-view .khutwa-bento-tile:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+/* Inner cursor-following ambient spotlight */
+.khutwa-bento-tile::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--t-glow);
+  background: radial-gradient(
+    280px circle at var(--tx) var(--ty),
+    rgba(255, 255, 255, 0.12),
+    transparent 65%
+  );
+  transition: opacity 320ms ease;
+}
+
+/* Unique glossy diagonal sheen sweep + rim highlight on outer tile hover */
+.khutwa-bento-tile::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--tx) var(--ty),
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.14) 42%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.khutwa-bento-tile:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.068);
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+}
+
+.khutwa-bento-tile:hover::after {
+  opacity: 1;
+}
+
+.khutwa-bento-kicker {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 244, 0.56);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tile 1: Modern interactive nav pills */
+.khutwa-bento-pills {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.khutwa-nav-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #F5F5F4;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.khutwa-nav-pill:hover {
+  background: #F5F5F4;
+  border-color: #F5F5F4;
+  color: #111110;
+  transform: translateY(-2px);
+}
+
+.khutwa-nav-pill:active {
+  transform: scale(0.95);
+}
+
+.khutwa-nav-pill-arrow {
+  font-size: 13px;
+  opacity: 0.6;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.khutwa-nav-pill:hover .khutwa-nav-pill-arrow {
+  opacity: 1;
+  transform: translateX(-3px);
+}
+
+[dir='ltr'] .khutwa-nav-pill:hover .khutwa-nav-pill-arrow {
+  transform: translateX(3px);
+}
+
+/* Tile 2: Direct Concierge / Customer Service (neutral at rest, brand green only on hover) */
+.khutwa-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(245, 245, 244, 0.45);
+  transition: background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.khutwa-bento-tile:hover .khutwa-live-dot {
+  background: #F5F5F4;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+}
+
+.khutwa-service-cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F5F5F4;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms ease;
+}
+
+.khutwa-service-cta:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.28);
+}
+
+.khutwa-service-cta-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.khutwa-service-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.khutwa-service-line {
+  font-size: 13px;
+  color: rgba(245, 245, 244, 0.66);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.khutwa-service-line::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(245, 245, 244, 0.35);
+}
+
+/* Tile 3: Full-width tactile Social tiles with diagonal official brand-color flood */
+.khutwa-social-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.khutwa-social-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 46px;
+  padding-inline: 16px;
+  border-radius: 14px;
+  color: #F5F5F4;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 260ms ease,
+    color 260ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Diagonal liquid brand sweep */
+.khutwa-social-tile::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  transform: translateX(-104%) skewX(-18deg);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir='rtl'] .khutwa-social-tile::before {
+  transform: translateX(104%) skewX(18deg);
+}
+
+.khutwa-social-tile:hover {
+  transform: translateY(-2px);
+  border-color: transparent;
+}
+
+.khutwa-social-tile:hover::before {
+  transform: translateX(0) skewX(0deg);
+}
+
+.khutwa-social-tile:active {
+  transform: scale(0.97);
+}
+
+.khutwa-social-tile-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.khutwa-social-tile-arrow {
+  font-size: 14px;
+  opacity: 0.5;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.khutwa-social-tile:hover .khutwa-social-tile-arrow {
+  opacity: 1;
+  transform: translate(-3px, -2px);
+}
+
+[dir='ltr'] .khutwa-social-tile:hover .khutwa-social-tile-arrow {
+  transform: translate(3px, -2px);
+}
+
+/* Instagram official brand gradient */
+.khutwa-social-tile.is-instagram::before {
+  background: linear-gradient(125deg, #F58529 0%, #DD2A7B 46%, #8134AF 78%, #515BD4 100%);
+}
+
+.khutwa-social-tile.is-instagram:hover {
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(221, 42, 123, 0.34);
+}
+
+/* X official monochrome crisp inversion */
+.khutwa-social-tile.is-x::before {
+  background: #FFFFFF;
+}
+
+.khutwa-social-tile.is-x:hover {
+  color: #000000;
+  box-shadow: 0 12px 26px rgba(255, 255, 255, 0.18);
+}
+
+/* WhatsApp official emerald */
+.khutwa-social-tile.is-whatsapp::before {
+  background: #25D366;
+}
+
+.khutwa-social-tile.is-whatsapp:hover {
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.34);
+}
+
+/* Sleek bottom dock bar */
+.khutwa-bento-dock {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container-max, 1280px);
+  margin: 14px auto 0;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.khutwa-dock-rights {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(245, 245, 244, 0.56);
+}
+
+.khutwa-dock-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F5F5F4;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.khutwa-dock-top svg {
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.khutwa-dock-top:hover {
+  background: #F5F5F4;
+  border-color: #F5F5F4;
+  color: #111110;
+  transform: translateY(-2px);
+}
+
+.khutwa-dock-top:hover svg {
+  transform: translateY(-3px);
+}
+
+.khutwa-dock-top:active {
+  transform: scale(0.95);
+}
+
+/* Responsive layouts */
+@media (max-width: 960px) {
+  .khutwa-bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .khutwa-bento-tile:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .khutwa-bento-footer {
+    border-radius: 26px 26px 0 0;
+    padding: 20px 14px 18px;
+  }
+
+  .khutwa-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .khutwa-bento-tile {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .khutwa-bento-dock {
+    padding: 12px 14px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .khutwa-bento-tile,
+  .khutwa-bento-aurora,
+  .khutwa-live-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

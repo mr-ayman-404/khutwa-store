@@ -1,0 +1,29 @@
+{
+  "name": "khutwa-store",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "KHUTWA — luxury footwear store (MVP complete: catalog, product detail, 360° rotation & 3D studio viewer, WhatsApp ordering)",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "build:logo": "node scripts/build-logo-assets.mjs"
+  },
+  "dependencies": {
+    "@supabase/postgrest-js": "^2.121.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/three": "^0.187.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

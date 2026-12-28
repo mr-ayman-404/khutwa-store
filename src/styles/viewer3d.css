@@ -1,0 +1,511 @@
+/*
+ * KHUTWA — Phase 4: Interactive 360° Stage & Expanded 3D Viewer
+ */
+
+/* ------------------------------------------------ interactive 360 stage */
+.product-stage.is-interactive {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.product-stage.is-interactive.is-dragging {
+  cursor: grabbing;
+}
+
+.product-stage-img.is-360-img {
+  position: relative;
+  z-index: 2;
+  transition: transform 280ms var(--ease-quiet);
+  will-change: transform;
+}
+
+.turntable-floor {
+  position: absolute;
+  inset-inline: 14%;
+  bottom: 18%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.turntable-shadow {
+  position: absolute;
+  width: 68%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(18, 18, 17, 0.14) 0%, rgba(18, 18, 17, 0) 72%);
+  transition: transform 220ms var(--ease-quiet);
+}
+
+.turntable-arc {
+  width: 100%;
+  height: 36px;
+  border-radius: 50%;
+  /* The stage plate is always light, so the ring keeps a fixed ink tone. */
+  border-bottom: 1px dashed rgba(18, 18, 17, 0.26);
+}
+
+.stage-drag-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.stage-zoom-controls {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  opacity: 0.96;
+  pointer-events: auto;
+  transition: opacity var(--dur-fast) var(--ease-quiet), border-color var(--dur-fast) var(--ease-quiet);
+}
+
+.product-stage:hover .stage-zoom-controls,
+.stage-zoom-controls.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stage-zoom-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-text);
+  font-size: 15px;
+  color: var(--color-ink);
+  transition: background-color var(--dur-quiet) var(--ease-quiet);
+}
+
+.stage-zoom-btn:hover:not(:disabled) {
+  background: var(--color-surface);
+}
+
+.stage-zoom-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.stage-zoom-val {
+  font-family: var(--font-text);
+  font-size: 11.5px;
+  color: var(--color-ink-secondary);
+  padding-inline: 4px;
+}
+
+.stage-reset-btn {
+  font-family: var(--font-text);
+  font-size: 11.5px;
+  color: var(--color-ink);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  margin-inline-start: 2px;
+}
+
+.stage-reset-btn:hover {
+  background: var(--color-surface-alt);
+}
+
+/* ------------------------------------------------ expanded fullscreen 3D viewer */
+.viewer3d-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  /* Light studio plate matching the Three.js scene (0xF5F4F1) and fallback photo */
+  background: var(--color-media-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer3d-header {
+  height: var(--header-height);
+  padding-inline: clamp(16px, 4vw, 40px);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.viewer3d-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.viewer3d-kicker {
+  font-family: var(--font-text);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+.viewer3d-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(16px, 2.4vw, 20px);
+  line-height: 1.35;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viewer3d-colour {
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-ink-secondary);
+}
+
+.viewer3d-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: border-color var(--dur-quiet) var(--ease-quiet),
+    background-color var(--dur-quiet) var(--ease-quiet);
+}
+
+.viewer3d-close:hover {
+  border-color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.viewer3d-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.viewer3d-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-quiet);
+}
+
+.viewer3d-canvas-wrap.is-visible {
+  opacity: 1;
+}
+
+.viewer3d-fallback-img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: min(560px, 84%);
+  max-height: 76%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 1;
+  transition: opacity 260ms var(--ease-quiet);
+  pointer-events: none;
+}
+
+.viewer3d-fallback-img.is-hidden {
+  opacity: 0;
+}
+
+.viewer3d-status-pill {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-text);
+  font-size: 12.5px;
+  color: var(--color-ink);
+  max-width: calc(100vw - 32px);
+}
+
+.viewer3d-spinner {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--color-line);
+  border-top-color: var(--color-ink);
+  border-radius: 50%;
+  animation: khutwa-spin 0.8s linear infinite;
+}
+
+@keyframes khutwa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.viewer3d-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-text);
+  font-size: 12px;
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.viewer3d-footer {
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.viewer3d-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.viewer3d-preset-btn {
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-ink-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  transition: color var(--dur-quiet) var(--ease-quiet),
+    background-color var(--dur-quiet) var(--ease-quiet),
+    border-color var(--dur-quiet) var(--ease-quiet);
+}
+
+.viewer3d-preset-btn:hover {
+  color: var(--color-ink);
+  border-color: var(--color-ink-secondary);
+}
+
+.viewer3d-preset-btn.is-active {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  border-color: var(--color-ink);
+  font-weight: 500;
+}
+
+.viewer3d-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.viewer3d-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewer3d-swatch {
+  width: 24px;
+  height: 24px;
+}
+
+.viewer3d-swatch.is-active {
+  box-shadow:
+    0 0 0 2px var(--color-bg),
+    0 0 0 3.5px var(--color-ink);
+}
+
+.viewer3d-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+/* ------------------------------------------ local image experiment panel */
+.viewer3d-texture-panel {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+.viewer3d-texture-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.viewer3d-texture-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color var(--dur-quiet) var(--ease-quiet),
+    background-color var(--dur-quiet) var(--ease-quiet),
+    color var(--dur-quiet) var(--ease-quiet);
+}
+
+.viewer3d-texture-btn:hover:not(:disabled) {
+  border-color: var(--color-ink-secondary);
+}
+
+.viewer3d-texture-btn.is-primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-dark);
+  font-weight: 500;
+}
+
+.viewer3d-texture-btn.is-primary:hover {
+  border-color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) 88%, var(--color-bg));
+}
+
+.viewer3d-texture-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.viewer3d-texture-input:focus-visible ~ .viewer3d-texture-btn.is-primary {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.viewer3d-texture-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-text);
+  font-size: 12.5px;
+  color: var(--color-ink-secondary);
+}
+
+.viewer3d-texture-slider input[type='range'] {
+  width: 130px;
+  accent-color: var(--color-accent);
+}
+
+.viewer3d-texture-slider input[type='range']:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.viewer3d-texture-value {
+  min-width: 3.2ch;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer3d-texture-filename {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-text);
+  font-size: 11.5px;
+  color: var(--color-ink-secondary);
+}
+
+@media (max-width: 560px) {
+  .viewer3d-footer {
+    justify-content: center;
+  }
+
+  .viewer3d-presets {
+    justify-content: center;
+  }
+
+  .viewer3d-hint {
+    font-size: 11px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-caption {
+    max-width: calc(100% - 140px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .viewer3d-texture-slider input[type='range'] {
+    width: 100px;
+  }
+
+  .viewer3d-texture-filename {
+    max-width: 120px;
+  }
+}

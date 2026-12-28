@@ -1,0 +1,71 @@
+/*
+ * KHUTWA — design tokens (v7: warm ivory palette, Thmanyah type, quiet motion)
+ * A single light identity: warm ivory base, charcoal ink, muted bronze accent.
+ *
+ * The logo draws from these same tokens (ink + accent); it has no palette of its own.
+ */
+
+:root {
+  /* -------- v7 light palette -------- */
+  color-scheme: light;
+  --color-bg: #F6F4EF;              /* warm ivory page base */
+  --color-surface: #FFFFFF;         /* raised cards & panels */
+  --color-surface-alt: #EFECE6;     /* secondary fields & quiet zones */
+  --color-media-bg: #F5F4F1;        /* studio backdrop behind product photos */
+  --color-ink: #181818;             /* charcoal — primary text & fills */
+  --color-ink-secondary: #66635D;   /* secondary text, fine data */
+  --color-line: #E4E0D8;            /* hairline borders */
+  --color-line-strong: #CFC9BD;     /* hover / emphasised hairlines */
+  --color-accent: #7E6545;          /* muted earthy bronze — AA on ivory & white */
+  --color-on-dark: #FFFFFF;         /* text on ink-filled controls */
+  --color-overlay: rgba(18, 18, 17, 0.32);
+
+  /* -------- typography (v7: Thmanyah Display + Text only) -------- */
+  --font-display: 'Thmanyah Serif Display', 'Times New Roman', serif;
+  --font-text: 'Thmanyah Serif Text', Georgia, serif;
+
+  --lh-heading: 160%;   /* Arabic headings & buttons (155–165%) */
+  --lh-body: 180%;      /* descriptions */
+
+  --tracking-label: 0.08em;
+
+  /* -------- geometry -------- */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --header-height: 64px;
+  --content-width: 1040px;
+
+  /* -------- motion (150–350ms, reduced-motion respected in base.css) -------- */
+  --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-quiet: 240ms;
+  --dur-slow: 340ms;
+}
+
+/* -------- v7 dark palette -------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #111110;              /* warm obsidian page base */
+  --color-surface: #1C1C1A;         /* slightly lifted card surface */
+  --color-surface-alt: #262521;     /* secondary fields & quiet zones */
+  --color-media-bg: #EAE6DF;        /* soft warm-stone studio plate so multiply-blended shoe photos stay vivid & accurate */
+  --color-ink: #F2EFE9;             /* soft ivory — primary text & fills */
+  --color-ink-secondary: #B8B3A9;   /* crisp muted secondary text (AA+) */
+  --color-line: #2F2E2A;            /* subtle dark hairlines */
+  --color-line-strong: #4A4740;     /* hover / emphasised hairlines */
+  --color-accent: #C7A87D;          /* warm luminous bronze — AA on dark */
+  --color-on-dark: #111110;         /* text on light-ivory filled controls */
+  --color-overlay: rgba(0, 0, 0, 0.58);
+}
